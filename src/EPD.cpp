@@ -152,8 +152,8 @@ void EPD_Clear(void)
       EPD_WR_DATA8(0xFF);
     }
   }
-  EPD_Update();
-  //EPD_Update_Fast();
+    EPD_Update();
+//  EPD_Update_Fast();
 //  EPD_Update_Part();
 }
 
