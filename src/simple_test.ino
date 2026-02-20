@@ -22,29 +22,56 @@ void setup() {
   EPD_Full(WHITE);              // Fill the entire canvas with white
   EPD_Display_Part(0, 0, EPD_W, EPD_H, Image_BW); // Display the image stored in the Image_BW array
 
-  EPD_Init_Fast(Fast_Seconds_1_5s); // Quickly initialize the EPD screen and set it to fast mode with a duration of 1.5 seconds
+  // EPD_Init_Fast(Fast_Seconds_1_5s); // Quickly initialize the EPD screen and set it to fast mode with a duration of 1.5 seconds
 
   // Display the boot interface
-  EPD_ShowPicture(0, 0, EPD_W, EPD_H, gImage_scenario_home, WHITE); // Display the gImage_scenario_home image on the screen, with the background color set to white
-  // EPD_ShowPicture(0, 0, EPD_W, EPD_H, gImage_111, WHITE); // Commented out code, displays another image gImage_111
-  // EPD_Display_Part(0, 0, EPD_W, EPD_H, Image_BW); // Commented out code, used to display the image in the Image_BW array
-  EPD_Display_Fast(Image_BW); // Quickly display the image stored in the Image_BW array
+  // EPD_ShowPicture(0, 0, EPD_W, EPD_H, gImage_scenario_home, WHITE); // Display the gImage_scenario_home image on the screen, with the background color set to white
+  // // EPD_ShowPicture(0, 0, EPD_W, EPD_H, gImage_111, WHITE); // Commented out code, displays another image gImage_111
+  // // EPD_Display_Part(0, 0, EPD_W, EPD_H, Image_BW); // Commented out code, used to display the image in the Image_BW array
+  // EPD_Display_Fast(Image_BW); // Quickly display the image stored in the Image_BW array
   EPD_Sleep();                // Set the screen to sleep mode to save power
+  
+  EPD_RESET();
 
-  delay(5000);                // Wait for 5000 milliseconds (5 seconds), allowing the screen to remain in sleep mode for some time
-
-  clear_all();               // Call the clear_all function to clear the screen content
 }
+
+#define DO_SLEEP 1
+#if DO_SLEEP
+#define WAKE EPD_RESET()
+#define SLEEP EPD_Sleep()
+#else
+#define WAKE
+#define SLEEP
+#endif
 
 void loop() {
   // Main loop function, currently does not perform any actions
   // Code that needs to be executed repeatedly can be added in this function
-}
+  //  clear_all();
+  //  EPD_Clear();
+  //  Paint_NewImage(Image_BW, EPD_W, EPD_H, 0, WHITE);
+  //  EPD_Full(WHITE); //清空画布
+  //  EPD_Display_Part(0, 0, EPD_W, EPD_H, Image_BW);
 
-void clear_all() {
-  // Function to clear the screen content
-  EPD_Clear();                 // Clear the screen content and reset it to the default state
-  Paint_NewImage(Image_BW, EPD_W, EPD_H, 0, WHITE); // Create a new image buffer, set the size to EPD_W x EPD_H, and the background color to white
-  EPD_Full(WHITE);            // Fill the entire canvas with white
-  EPD_Display_Part(0, 0, EPD_W, EPD_H, Image_BW); // Display the image stored in the Image_BW array
+  WAKE;
+  EPD_DrawRectangle(250, 50, 260, 60, WHITE, 1);
+  EPD_DrawRectangle(50, 50, 60, 60, BLACK, 1);
+  EPD_Display_Part(0, 0, EPD_W, EPD_H, Image_BW);
+  SLEEP;
+  //delay(1000);
+
+  WAKE;
+  EPD_DrawRectangle(50, 50, 60, 60, WHITE, 1);
+  EPD_DrawRectangle(150, 50, 160, 60, BLACK, 1);
+  EPD_Display_Part(0, 0, EPD_W, EPD_H, Image_BW);
+  SLEEP;
+  //delay(1000);
+
+  WAKE;
+  EPD_DrawRectangle(150, 50, 160, 60, WHITE, 1);
+  EPD_DrawRectangle(250, 50, 260, 60, BLACK, 1);
+  EPD_Display_Part(0, 0, EPD_W, EPD_H, Image_BW);
+  SLEEP;
+  //delay(1000);
+
 }
